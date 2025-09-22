@@ -1,0 +1,142 @@
+SELECT Customers.CustomerName, Orders.OrderID, Orders.Amount
+FROM Customers
+LEFT JOIN Orders ON Customers.CustomerID=Orders.CustomerID;
+
+//inner and right same as left 
+inner only matching,left return all the cutomer,right all the orders 
+
+
+//full outer join
+left join union right join 
+
+//cross join returns combination of rows from both table
+SELECT Customers.CustomerName, Orders.OrderID
+FROM Customers
+cross join orders;
+
+//subquery
+//student who belongs to computer science department
+SELECT StudentName
+FROM Student
+WHERE DepartmentID = (
+SELECT DepartmentID
+FROM Department
+WHERE DepartmentName = 'Computer Science'  ) ;
+
+//department that has atleast one student
+SELECT DepartmentName
+FROM Department
+WHERE DepartmentID IN (
+SELECT DISTINCT Department ID
+FROM Student
+  );
+
+//create view
+CREATE VIEW view_name AS
+SELECT column1, column2,
+FROM table_name
+WHERE condition;
+
+//select * from view name;
+
+//modifies the structure of view
+create or replace view  viewname as select customername from customers order by customername;
+
+// drop view viewname;
+
+// create index 
+
+CREATE INDEX index_name 
+ ON table_name (column_name);
+
+//check if index is used 
+explain select * from employee where lastname ='fernando';
+
+//unique index , for fulltext fulltext will come like unique,spatial index same geographic dt
+CREATE unique INDEX index_name 
+ ON table_name (column_name);
+
+//composite index 
+CREATE  INDEX index_name 
+ ON table_name (column_name,column name 2);
+
+//force index ,ignore index,use index
+explain select * from employee force index(indxname)
+where lastname='jakee';
+
+//drop index 
+DROP INDEX index_name ON table_name;
+
+//for show index
+show index from tablename;
+
+
+//Creating a New User
+CREATE USER 'username'@'host' IDENTIFIED BY 'password';
+
+//view all user
+
+select user,host from mysql.user;
+//show grants
+show grants for 'username'@'host';
+//drop user
+drop user 'username'@'host';
+//Revoke a permission
+REVOKE type_of_permission ON database_name.table_name
+FROM 'username'@'host';
+
+grant select,insert,update on dbname.employee to 'username'@'host'
+
+
+DELIMITER ||
+      CREATE PROCEDURE procedure_name
+        (IN param1 datatype, OUT param2 datatype, INOUT param3 datatype)
+          BEGIN
+           -- SQL statements go here
+          END ||
+           DELIMITER ;
+
+//DELIMITER $$
+
+CREATE PROCEDURE GetSalary(IN p_emp_id INT)
+BEGIN
+    SELECT salary 
+    FROM Employees 
+    WHERE emp_id = p_emp_id;
+END $$
+
+DELIMITER ;
+
+//CALL GetSalary(2);
+
+
+
+//DELIMITER $$
+
+CREATE PROCEDURE GetEmpCount(OUT p_count INT)
+BEGIN
+    SELECT COUNT(*) INTO p_count
+    FROM Employees;
+END $$
+
+DELIMITER ;
+
+
+//CALL GetEmpCount(@total);
+SELECT @total AS TotalEmployees;
+
+
+
+//DELIMITER $$
+
+CREATE PROCEDURE UpdateSalary(INOUT p_salary DECIMAL(10,2), IN p_percent DECIMAL(5,2))
+BEGIN
+    SET p_salary = p_salary + (p_salary * p_percent / 100);
+END $$
+
+DELIMITER ;
+
+//SET @mysalary = 50000;
+CALL UpdateSalary(@mysalary, 10); -- increase by 10%
+SELECT @mysalary AS NewSalary;
+
